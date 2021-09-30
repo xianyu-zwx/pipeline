@@ -31,9 +31,7 @@ spec:
         - name: jenkins-docker-cfg
           mountPath: /kaniko/.docker
     - name: kubectl
-      image: cnych/kubectl:latest
-      securityContext:
-        privileged: true
+      image: registry.cn-shanghai.aliyuncs.com/mmblue/kubelet:1.18.10
       command:
         - cat
       tty: true
