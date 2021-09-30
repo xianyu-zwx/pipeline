@@ -55,30 +55,30 @@ def call(Map map) {
                 }
             }
 
-            stage('CheckOut') {
-                steps {
-                    container('maven') {
-                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'gitlab', url: map.git
-                    }
-                }
-            }            
-
-            stage('Get a Maven project') {
-                steps {
-                    configFileProvider(
-                        [configFile(fileId: "maven-global-settings", variable: 'MAVEN_SETTINGS_ENV')]) {
-                            container('maven') {
-                                sh "mvn -s ${MAVEN_SETTINGS_ENV} deploy -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
-                            }
-                    }                    
-                }
-            }
-
-            stage('Build with Kaniko') {
-                steps {
-                    sh "/kaniko/executor -f `pwd`/Dockerfile -c `pwd` --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
-                }
-            }
+//            stage('CheckOut') {
+//                steps {
+//                    container('maven') {
+//                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'gitlab', url: map.git
+//                    }
+//                }
+//            }
+//
+//            stage('Get a Maven project') {
+//                steps {
+//                    configFileProvider(
+//                        [configFile(fileId: "maven-global-settings", variable: 'MAVEN_SETTINGS_ENV')]) {
+//                            container('maven') {
+//                                sh "mvn -s ${MAVEN_SETTINGS_ENV} deploy -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
+//                            }
+//                    }
+//                }
+//            }
+//
+//            stage('Build with Kaniko') {
+//                steps {
+//                    sh "/kaniko/executor -f `pwd`/Dockerfile -c `pwd` --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
+//                }
+//            }
 
             stage('Deploy') {
                 steps {
