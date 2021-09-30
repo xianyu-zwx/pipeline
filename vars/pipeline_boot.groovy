@@ -39,16 +39,6 @@ def call(Map map) {
 
         stages {
 
-            stage('Get a Maven project') {
-                steps {
-                    container('maven') {
-                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'gitlab', url: map.git
-                        sh 'mvn -version'
-                        sh 'pwd'
-                    }
-                }
-            }
-
             stage('Auth') {
                 when {
                     expression {
@@ -60,11 +50,31 @@ def call(Map map) {
                 }
             }
 
-            stage('清空目录') {
+            stage('Delete Dir') {
                 steps {
                     deleteDir()
                 }
             }
+
+            stage('CheckOut') {
+                steps {
+                    container('maven') {
+                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'gitlab', url: map.git
+                    }
+                }
+            }            
+
+            stage('Get a Maven project') {
+                steps {
+                    container('maven') {
+                        sh 'pwd'
+                        sh 'sleep 99999'
+                        sh 'mvn -version'
+                    }
+                }
+            }
+
+
 
         }
 
