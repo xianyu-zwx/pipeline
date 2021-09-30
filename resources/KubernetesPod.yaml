@@ -14,8 +14,6 @@ spec:
       volumeMounts:
         - name: data
           mountPath: /root/.m2
-        - name: jenkins-docker-cfg
-          mountPath: /root/.docker
       tty: true
     - name: busybox
       image: busybox:latest
