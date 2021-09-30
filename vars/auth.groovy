@@ -1,6 +1,6 @@
 def call() {
-    def uatSubmit = "gaowei,gaohan,quandongya,yaohaiqiang,caojiahai1,maguochang,anxiaohu,mafei,zimingfei,zhangxiaodong,xiezhuihui,jiguanglin"
-    def prodSubmit = "gaowei,xiezhuihui,quandongya,yaohaiqiang,caojiahai1,jiguanglin,zhangxiaodong,wangqingyu"
+    def uatSubmit = "gaowei,admin"
+    def prodSubmit = "gaowei,admin"
 
     def submit = isProd() ? prodSubmit : uatSubmit
 
