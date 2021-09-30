@@ -69,7 +69,7 @@ def call(Map map) {
                     container('maven') {
                         sh 'pwd'
                         sh 'mvn -version'
-                        mvn clean package -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U
+                        sh "mvn clean package -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
                     }
                 }
             }
