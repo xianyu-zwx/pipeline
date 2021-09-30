@@ -22,9 +22,7 @@ spec:
       image: registry.cn-shanghai.aliyuncs.com/mmblue/kaniko-project-executor:v1.6.0-debug
       imagePullPolicy: Always
       command:
-        - sleep
-      args:
-        - 99d
+        - cat
       volumeMounts:
         - name: jenkins-docker-cfg
           mountPath: /kaniko/.docker
