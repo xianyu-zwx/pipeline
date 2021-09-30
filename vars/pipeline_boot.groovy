@@ -44,15 +44,6 @@ def call(Map map) {
             GROUP= "${map.group}"
             ARTIFACT = "${map.artifact}"
             NS = "${map.namespace}"
-
-            SYNC_TOKEN = credentials("sync-token")
-
-            IMAGE_NAME = "${HARBOR}/library/${JOB_NAME}:${BUILD_ID}"
-
-            DD_DEV = credentials("dd_dev")
-            DD_TEST = credentials("dd_test")
-            DD_UAT = credentials("dd_uat")
-            DD_PROD = credentials("dd_prod")
         }
 
         parameters {
@@ -86,50 +77,6 @@ def call(Map map) {
             stage('清空目录') {
                 steps {
                     deleteDir()
-                }
-            }
-
-
-            stage('单元测试') {
-                when {
-                    expression {
-                        return false
-                    }
-                }
-                steps {
-                    allure([
-                            disabled: false,
-                            includeProperties: false,
-                            jdk: '',
-                            reportBuildPolicy: 'ALWAYS',
-                            results: [[path: 'output/allure']]
-                    ])
-                }
-            }
-
-            stage('自动化测试') {
-                when {
-                    expression {
-                        return !isUat()
-                    }
-                }
-                failFast true
-                parallel {
-                    stage('UI自动化测试') {
-                        steps {
-                            echo "并行1"
-                        }
-                    }
-                    stage('性能自动化测试') {
-                        steps {
-                            echo "并行二"
-                        }
-                    }
-                    stage('接口自动化测试') {
-                        steps {
-                            echo "In stage Nested 1 within Branch C"
-                        }
-                    }
                 }
             }
 
