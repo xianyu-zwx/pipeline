@@ -7,10 +7,6 @@ def call(Map map) {
     pipeline {
 
         agent {
-            label 'swarm'
-        }
-
-        agent {
             kubernetes {
                 label 'mypod'
                 yaml """
