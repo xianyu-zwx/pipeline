@@ -4,8 +4,8 @@ metadata:
   labels:
     some-label: some-label-value
 spec:
-#  imagePullSecrets:
-#    - name: regsecret
+  imagePullSecrets:
+    - name: regsecret
   containers:
     - name: maven
       image: maven:alpine
@@ -24,9 +24,9 @@ spec:
       image: registry.cn-shanghai.aliyuncs.com/mmblue/kaniko-project-executor:v1.6.0-debug
       command:
         - cat
-      volumeMounts:
-        - name: jenkins-docker-cfg
-          mountPath: /kaniko/.docker
+#      volumeMounts:
+#        - name: jenkins-docker-cfg
+#          mountPath: /kaniko/.docker
   volumes:
     - name: data
       hostPath:
