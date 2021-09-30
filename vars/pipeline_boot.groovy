@@ -77,6 +77,7 @@ def call(Map map) {
                 steps {
                     configFileProvider([configFile(fileId: "Dockerfile", variable: 'DOCKER_FILE')]) {
 //                        sh "/kaniko/executor -f `pwd`/Dockerfile -c `pwd` --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
+                        sh "sleep 9999"
                         sh "/kaniko/executor -f ${DOCKER_FILE} --build-arg JAR_PATH=${ARTIFACT} --build-arg JAR_NAME=${APP} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
                     }
                 }
