@@ -73,13 +73,22 @@ def call(Map map) {
                                 sh "mvn -s ${MAVEN_SETTINGS_ENV} deploy -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
                             }
                     }                    
-
                 }
             }
 
             stage('Build with Kaniko') {
                 steps {
                     sh "/kaniko/executor -f `pwd`/Dockerfile -c `pwd` --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
+                }
+            }
+
+            stage('Deploy') {
+                steps {
+                    configFileProvider([configFile(fileId: "${env}-k8s-config", variable: 'config')]) {
+                        container('kubectl') {
+                            sh "kubectl --kubeconfig ${config} -n devops set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
+                        }
+                    }
                 }
             }
 
