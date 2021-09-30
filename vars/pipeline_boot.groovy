@@ -25,7 +25,7 @@ def call(Map map) {
             tty: true
     """
 
-    println(yamlTxt)
+    println("=================" + yamlTxt)
 
     pipeline {
 
