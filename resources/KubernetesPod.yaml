@@ -4,6 +4,8 @@ metadata:
   labels:
     some-label: some-label-value
 spec:
+#  imagePullSecrets:
+#    - name: regsecret
   containers:
     - name: maven
       image: maven:alpine
@@ -12,19 +14,21 @@ spec:
       volumeMounts:
         - name: data
           mountPath: /root/.m2
+        - name: jenkins-docker-cfg
+          mountPath: /root/.docker
       tty: true
     - name: busybox
       image: busybox:latest
       command:
         - cat
       tty: true
-    - name: kaniko
-      image: registry.cn-shanghai.aliyuncs.com/mmblue/kaniko-project-executor:v1.6.0-debug
-      command:
-        - cat
-      volumeMounts:
-        - name: jenkins-docker-cfg
-          mountPath: /kaniko/.docker
+#    - name: kaniko
+#      image: registry.cn-shanghai.aliyuncs.com/mmblue/kaniko-project-executor:v1.6.0-debug
+#      command:
+#        - cat
+#      volumeMounts:
+#        - name: jenkins-docker-cfg
+#          mountPath: /kaniko/.docker
   volumes:
     - name: data
       hostPath:
