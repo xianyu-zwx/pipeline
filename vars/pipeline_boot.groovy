@@ -65,8 +65,7 @@ def call(Map map) {
 
             stage('Get a Maven project') {
                 steps {
-                    configFileProvider(
-                        [configFile(fileId: "maven-global-settings", variable: 'MAVEN_SETTINGS_ENV')]) {
+                    configFileProvider([configFile(fileId: "maven-global-settings", variable: 'MAVEN_SETTINGS_ENV')]) {
                             container('maven') {
                                 sh "mvn -s ${MAVEN_SETTINGS_ENV} deploy -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
                             }
@@ -76,7 +75,10 @@ def call(Map map) {
 
             stage('Build with Kaniko') {
                 steps {
-                    sh "/kaniko/executor -f `pwd`/Dockerfile -c `pwd` --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
+                    configFileProvider([configFile(fileId: "dockerfile", variable: 'DOCKER_FILE')]) {
+//                        sh "/kaniko/executor -f `pwd`/Dockerfile -c `pwd` --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
+                        sh "/kaniko/executor -f ${DOCKER_FILE} --build-arg JAR_PATH=${ARTIFACT} --build-arg JAR_NAME=${APP} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
+                    }
                 }
             }
 
