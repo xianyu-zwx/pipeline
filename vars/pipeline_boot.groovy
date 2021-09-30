@@ -66,11 +66,15 @@ def call(Map map) {
 
             stage('Get a Maven project') {
                 steps {
-                    container('maven') {
-                        sh 'pwd'
-                        sh 'mvn -version'
-                        sh "mvn clean package -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
-                    }
+                    configFileProvider(
+                        [configFile(fileId: "maven-global-settings", variable: 'MAVEN_SETTINGS_ENV')]) {
+                            container('maven') {
+                                sh 'pwd'
+                                sh 'mvn -version'
+                                sh "mvn -s ${MAVEN_SETTINGS_ENV} clean package -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
+                            }
+                    }                    
+
                 }
             }
 
