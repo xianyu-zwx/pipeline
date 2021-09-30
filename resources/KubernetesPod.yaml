@@ -33,6 +33,7 @@ spec:
       image: bitnami/kubectl:1.18
       securityContext:
         privileged: true
+      serviceAccount: jenkins
       command:
         - cat
       tty: true
