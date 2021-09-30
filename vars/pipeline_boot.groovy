@@ -9,7 +9,7 @@ def call(Map map) {
         agent {
 
             kubernetes {
-                yamlFile 'resources/KubernetesPod.yaml'
+                yamlFile 'KubernetesPod.yaml'
             }
 
         }
