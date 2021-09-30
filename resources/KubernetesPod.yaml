@@ -20,7 +20,6 @@ spec:
       tty: true
     - name: kaniko
       image: registry.cn-shanghai.aliyuncs.com/mmblue/kaniko-project-executor:v1.6.0-debug
-      imagePullPolicy: Always
       command:
         - cat
       volumeMounts:
