@@ -9,9 +9,16 @@ spec:
       image: maven:alpine
       command:
         - cat
+      volumeMounts:
+        - name: data
+          mountPath: /root/.m2
       tty: true
     - name: busybox
       image: busybox
       command:
         - cat
       tty: true
+    volumes:
+      - name: data
+        hostPath:
+          path: /root/.m2
