@@ -35,7 +35,7 @@ spec:
       projected:
         sources:
           - secret:
-              name: regsecret
+              name: regcred
               items:
                 - key: .dockerconfigjson
                   path: config.json
