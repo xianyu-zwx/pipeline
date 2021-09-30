@@ -11,6 +11,7 @@ def call(Map map) {
 
         agent {
             kubernetes {
+                defaultContainer 'kaniko'
                 label 'mypod'
                 yaml libraryResource("KubernetesPod.yaml")
             }
