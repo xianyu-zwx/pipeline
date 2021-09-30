@@ -79,7 +79,7 @@ def call(Map map) {
 //                        sh "/kaniko/executor -f `pwd`/Dockerfile -c `pwd` --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
                         sh "echo ${WORKSPACE}"
                         sh "sleep 9999"
-                        sh "/kaniko/executor --context ${WORKSPACE} -f ${DOCKER_FILE} --build-arg JAR_PATH=${ARTIFACT} --build-arg JAR_NAME=${APP} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
+                        sh "/kaniko/executor --context=${WORKSPACE} -f ${DOCKER_FILE} --build-arg JAR_PATH=${ARTIFACT} --build-arg JAR_NAME=${APP} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
                     }
                 }
             }
