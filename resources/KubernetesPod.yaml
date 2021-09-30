@@ -18,7 +18,9 @@ spec:
     - name: busybox
       image: busybox:latest
       command:
-        - cat
+        - sleep
+      args:
+        - 99d
       tty: true
     - name: kaniko
       image: registry.cn-shanghai.aliyuncs.com/mmblue/kaniko-project-executor:v1.6.0-debug
