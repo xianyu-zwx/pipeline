@@ -30,7 +30,7 @@ def call(Map map) {
         agent {
             kubernetes {
                 label 'mypod'
-                yaml "$yaml"
+                yaml "${yaml}"
             }
 
         }
