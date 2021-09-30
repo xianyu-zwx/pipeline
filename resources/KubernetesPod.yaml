@@ -29,6 +29,11 @@ spec:
       volumeMounts:
         - name: jenkins-docker-cfg
           mountPath: /kaniko/.docker
+    - name: kubelet
+      image: bitnami/kubectl:1.18
+      command:
+        - cat
+      tty: true
   volumes:
     - name: data
       hostPath:

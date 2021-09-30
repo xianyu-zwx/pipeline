@@ -5,8 +5,6 @@
 */
 def call(Map map) {
 
-    // def yamlTxt = 
-
     pipeline {
 
         agent {
