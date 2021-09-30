@@ -68,6 +68,7 @@ def call(Map map) {
                     configFileProvider(
                         [configFile(fileId: "maven-global-settings", variable: 'MAVEN_SETTINGS_ENV')]) {
                             container('maven') {
+                                sh "sleep 9999"
                                 sh "mvn -s ${MAVEN_SETTINGS_ENV} deploy -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
                             }
                     }                    
