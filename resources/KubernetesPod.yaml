@@ -18,14 +18,14 @@ spec:
     - name: busybox
       image: busybox:latest
       command:
-        - sleep
-      args:
-        - 99d
+        - cat
       tty: true
     - name: kaniko
       image: registry.cn-shanghai.aliyuncs.com/mmblue/kaniko-project-executor:v1.6.0-debug
       command:
-        - cat
+        - sleep
+      args:
+        - 99d
 #      volumeMounts:
 #        - name: jenkins-docker-cfg
 #          mountPath: /kaniko/.docker
