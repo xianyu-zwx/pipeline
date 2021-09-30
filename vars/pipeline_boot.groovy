@@ -56,7 +56,7 @@ def call(Map map) {
             stage('Get a Maven project') {
                 steps {
                     container('maven') {
-                        git branch:'main', url: 'https://github.com/mogu1986/boot.git'
+                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'gitlab', url: map.git
                         sh 'mvn -version'
                         sh 'pwd'
                     }
