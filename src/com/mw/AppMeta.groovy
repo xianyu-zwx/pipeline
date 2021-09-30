@@ -17,6 +17,7 @@ class AppMeta {
             [
                     app: "boot",
                     lang: 'boot',
+                    artifact: 'target/boot.jar',
                     git: 'https://gitee.com/mmbluex/boot.git'
             ],
             [
