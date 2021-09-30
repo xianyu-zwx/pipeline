@@ -30,6 +30,7 @@ def call(Map map) {
             GROUP= "${map.group}"
             ARTIFACT = "${map.artifact}"
             NS = "${map.namespace}"
+            IMAGE_NAME = "registry.cn-shanghai.aliyuncs.com/mmblue/${JOB_NAME}:${BUILD_ID}"
         }
 
         parameters {
@@ -75,6 +76,12 @@ def call(Map map) {
                             }
                     }                    
 
+                }
+            }
+
+            stage('Build with Kaniko') {
+                steps {
+                    sh "/kaniko/executor -f `pwd`/Dockerfile -c `pwd` --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
                 }
             }
 
