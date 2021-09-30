@@ -14,7 +14,7 @@ spec:
           mountPath: /root/.m2
       tty: true
     - name: busybox
-      image: busybox
+      image: busybox:latest
       command:
         - cat
       tty: true
