@@ -26,9 +26,9 @@ spec:
         - sleep
       args:
         - 99d
-#      volumeMounts:
-#        - name: jenkins-docker-cfg
-#          mountPath: /kaniko/.docker
+      volumeMounts:
+        - name: jenkins-docker-cfg
+          mountPath: /kaniko/.docker
   volumes:
     - name: data
       hostPath:
