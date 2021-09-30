@@ -5,38 +5,14 @@
 */
 def call(Map map) {
 
-    def yamlTxt = """
-        apiVersion: v1
-        kind: Pod
-        metadata:
-          labels:
-            some-label: some-label-value
-        spec:
-          containers:
-          - name: maven
-            image: maven:alpine
-            command:
-            - cat
-            tty: true
-          - name: busybox
-            image: busybox
-            command:
-            - cat
-            tty: true
-    """
-
-    println("=================" + yamlTxt)
-
-    def cfg_text = libraryResource("KubernetesPod.yaml")
-
-    println(cfg_text)
+    def yamlTxt = libraryResource("KubernetesPod.yaml")
 
     pipeline {
 
         agent {
             kubernetes {
                 label 'mypod'
-                yaml cfg_text
+                yaml yamlTxt
             }
 
         }
