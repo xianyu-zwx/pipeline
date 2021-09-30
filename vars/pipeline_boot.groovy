@@ -89,44 +89,6 @@ def call(Map map) {
                 }
             }
 
-            stage('拉取代码') {
-                steps {
-                    script {
-                        log.debug("部署环境: ${params.BUILD_ENV}")
-                        log.debug("选择的分支: ${params.BUILD_BRANCH}")
-                        log.debug("App 元数据: ${map}")
-                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'gitlab', url: map.git
-                    }
-                }
-            }
-
-            stage('编译') {
-                steps {
-                    script {
-                        mvn { settings ->
-                            def cmd = isDev() ? 'deploy' : 'deploy'
-                            sh "mvn -s ${settings} clean ${cmd} -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
-                        }
-                    }
-                }
-            }
-
-            stage('Sonar分析') {
-                when {
-                    expression {
-                        return isTest()
-                    }
-                }
-                steps {
-                    script {
-                        withSonarQubeEnv('sonar'){
-                            docker.image('meiwu.tencentcloudcr.com/library/sonar-scanner:3.2.0.1227').inside('-v /root/.sonar:/root/.sonar') {
-                                sh "sonar-scanner -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_AUTH_TOKEN}  -Dsonar.projectKey=${env.APP} -Dsonar.projectName=${env.APP} -Dsonar.sources=. -Dsonar.java.binaries=."
-                            }
-                        }
-                    }
-                }
-            }
 
             stage('单元测试') {
                 when {
@@ -171,72 +133,7 @@ def call(Map map) {
                 }
             }
 
-            stage('推送镜像') {
-                steps {
-                    script {
-                        configFileProvider([configFile(fileId: 'dockerfile', variable: 'DOCKER_FILE')]) {
-                            docker.withRegistry("$HARBOR_URL", "harbor") {
-                                def app = docker.build("$IMAGE_NAME", "--no-cache --build-arg JAR_PATH=${ARTIFACT} --build-arg JAR_NAME=${APP} -f ${DOCKER_FILE} .")
-                                app.push()
-                            }
-                        }
-                        sh "docker rmi -f $IMAGE_NAME"
-                    }
-                }
-            }
-
-            stage("K8S部署") {
-                steps {
-                    script {
-                        if (isUat()) {
-                            pushTencent("${env.APP}", "${BUILD_ID}")
-
-                            // release
-                            kubectl('uat') { kubectl ->
-                                sh "${kubectl} -n uat set image deployment ${env.APP} ${env.APP}=meiwu.tencentcloudcr.com/library/${env.APP}:${BUILD_ID}"
-                            }
-                        } else {
-                            kubectl("${params.BUILD_ENV}") { kubectl ->
-                                sh "${kubectl} -n ${params.BUILD_ENV} set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
-                            }
-                        }
-                    }
-                }
-            }
-
-            stage('同步腾讯云') {
-                when {
-                    expression {
-                        return isTest() && false
-                    }
-                }
-                steps {
-                    script {
-                        def response = httpRequest(
-                                url: "${env.JENKINS_URL}/view/prod/job/sync-harbor/buildWithParameters?token=${env.SYNC_TOKEN}&app=${env.APP}&imageId=${BUILD_ID}",
-                                httpMode: 'GET'
-                        )
-                        println('Status: '+response.status)
-                        println('Response: '+response.content)
-                    }
-                }
-            }
-
         }
-
-        post {
-            success {
-                wrap([$class: 'BuildUser']) {
-                    dingding(true, "${BUILD_USER}")
-                }
-            }
-            failure {
-                wrap([$class: 'BuildUser']) {
-                    dingding(false, "${BUILD_USER}")
-                }
-            }
-        }
-
 
     }
 }
