@@ -17,7 +17,7 @@ class AppMeta {
             [
                     app: "boot",
                     lang: 'boot',
-                    git: 'https://github.com/mogu1986/boot.git'
+                    git: 'https://gitee.com/mmbluex/boot.git'
             ],
             [
                     app: "redis-spring-boot-starter",
