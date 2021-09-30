@@ -4,12 +4,33 @@
 *  Author: gaowei
 */
 def call(Map map) {
+
+    def yaml = """
+        apiVersion: v1
+        kind: Pod
+        metadata:
+          labels:
+            some-label: some-label-value
+        spec:
+          containers:
+          - name: maven
+            image: maven:alpine
+            command:
+            - cat
+            tty: true
+          - name: busybox
+            image: busybox
+            command:
+            - cat
+            tty: true
+    """
+
     pipeline {
 
         agent {
-
             kubernetes {
-                yamlFile 'KubernetesPod.yaml'
+                label 'mypod'
+                yaml "$yaml"
             }
 
         }
