@@ -22,13 +22,13 @@ spec:
       command:
         - cat
       tty: true
-#    - name: kaniko
-#      image: registry.cn-shanghai.aliyuncs.com/mmblue/kaniko-project-executor:v1.6.0-debug
-#      command:
-#        - cat
-#      volumeMounts:
-#        - name: jenkins-docker-cfg
-#          mountPath: /kaniko/.docker
+    - name: kaniko
+      image: registry.cn-shanghai.aliyuncs.com/mmblue/kaniko-project-executor:v1.6.0-debug
+      command:
+        - cat
+      volumeMounts:
+        - name: jenkins-docker-cfg
+          mountPath: /kaniko/.docker
   volumes:
     - name: data
       hostPath:
