@@ -62,6 +62,16 @@ def call(Map map) {
 
         stages {
 
+            stage('Get a Maven project') {
+                steps {
+                    container('maven') {
+                        git branch:'main', url: 'https://github.com/mogu1986/boot.git'
+                        sh 'mvn -version'
+                        sh 'pwd'
+                    }
+                }
+            }
+
             stage('Auth') {
                 when {
                     expression {
