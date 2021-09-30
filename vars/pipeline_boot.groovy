@@ -5,7 +5,7 @@
 */
 def call(Map map) {
 
-    def yaml = """
+    def yamlTxt = """
         apiVersion: v1
         kind: Pod
         metadata:
@@ -25,7 +25,7 @@ def call(Map map) {
             tty: true
     """
 
-    println(yaml)
+    println(yamlTxt)
 
     pipeline {
 
