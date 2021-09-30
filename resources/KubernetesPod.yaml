@@ -6,6 +6,7 @@ metadata:
 spec:
   imagePullSecrets:
     - name: regsecret
+  serviceAccount: jenkins
   containers:
     - name: maven
       image: maven:alpine
@@ -33,7 +34,6 @@ spec:
       image: bitnami/kubectl:1.18
       securityContext:
         privileged: true
-      serviceAccount: jenkins
       command:
         - cat
       tty: true
