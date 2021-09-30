@@ -68,13 +68,11 @@ def call(Map map) {
                 steps {
                     container('maven') {
                         sh 'pwd'
-                        sh 'sleep 99999'
                         sh 'mvn -version'
+                        mvn clean package -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U
                     }
                 }
             }
-
-
 
         }
 
