@@ -31,7 +31,7 @@ spec:
         - name: jenkins-docker-cfg
           mountPath: /kaniko/.docker
     - name: kubectl
-      image: bitnami/kubectl:1.18
+      image: cnych/kubectl:1.18
       securityContext:
         privileged: true
       command:
