@@ -84,7 +84,7 @@ def call(Map map) {
                 steps {
                     configFileProvider([configFile(fileId: "${params.BUILD_ENV}-k8s-config", variable: 'config')]) {
                         container('kubectl') {
-                            sh "kubectl -n devops set image deployment boot boot=registry.cn-shanghai.aliyuncs.com/mmblue/boot:44"
+                            sh "kubectl --kubeconfig ${config} -n devops set image deployment ${env.APP} boot=registry.cn-shanghai.aliyuncs.com/mmblue/boot:44"
                         }
                     }
                 }
