@@ -27,6 +27,10 @@ def call(Map map) {
 
     println("=================" + yamlTxt)
 
+    def cfg_text = libraryResource("KubernetesPod.yaml")
+
+    println(cfg_text)
+
     pipeline {
 
         agent {
