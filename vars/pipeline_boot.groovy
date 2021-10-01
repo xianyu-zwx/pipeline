@@ -61,7 +61,7 @@ def call(Map map) {
                               doGenerateSubmoduleConfigurations: false,
                               extensions                       : [],
                               submoduleCfg                     : [],
-                              userRemoteConfigs                : [[credentialsId: 'bitbucket_secret', url: map.git ]]])
+                              userRemoteConfigs                : [[credentialsId: 'gitlab', url: map.git ]]])
 //
 //                    container('maven') {
 //                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'gitlab', url: map.git
