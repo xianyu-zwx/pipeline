@@ -9,13 +9,13 @@ spec:
   serviceAccount: jenkins
   containers:
     - name: maven
-      image: maven:alpine
+      image: maven:3.8.1-jdk-8
       command:
         - cat
+      tty: true
       volumeMounts:
         - name: data
           mountPath: /root/.m2
-      tty: true
     - name: busybox
       image: busybox:1.33
       command:
