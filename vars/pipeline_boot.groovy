@@ -68,9 +68,9 @@ def call(Map map) {
             stage('编译') {
                 steps {
                     configFileProvider([configFile(fileId: "maven-global-settings", variable: 'MAVEN_SETTINGS_ENV')]) {
-                            container('maven') {
-                                sh "mvn -s ${MAVEN_SETTINGS_ENV} deploy -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
-                            }
+                        container('maven') {
+                            sh "mvn -s ${MAVEN_SETTINGS_ENV} deploy -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
+                        }
                     }
                 }
             }
