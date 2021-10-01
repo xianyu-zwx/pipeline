@@ -95,10 +95,12 @@ def call(Map map) {
                 }
             }
 
-            stage('Debug') {
+            stage('Deploy') {
                 steps {
-                    script {
-                        sh "sleep 999"
+                    configFileProvider([configFile(fileId: "${params.BUILD_ENV}-k8s-config", variable: 'config')]) {
+                        container('kubectl') {
+                            sh "kubectl --kubeconfig ${config} -n devops set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
+                        }
                     }
                 }
             }
