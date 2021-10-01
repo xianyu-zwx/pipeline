@@ -21,6 +21,12 @@ class AppMeta {
                     git: 'https://gitee.com/mmbluex/boot.git'
             ],
             [
+                    app: "jenkins-vue",
+                    lang: 'npm',
+                    artifact: 'dist',
+                    git: 'https://gitee.com/mmbluex/jenkins-vue.git'
+            ],
+            [
                     app: "redis-spring-boot-starter",
                     lang: 'jar',
                     git: 'https://github.com/mogu1986/redis-spring-boot-starter.git'

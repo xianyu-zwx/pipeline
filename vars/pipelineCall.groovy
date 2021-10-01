@@ -23,6 +23,9 @@ def call(String app="${JOB_NAME}", String lang = "${JOB_NAME}") {
         case "boot":
             pipeline_boot(params)
             break
+        case "npm":
+            pipeline_npm(params)
+            break
         case "nodejs":
             pipeline_nodejs(params)
             break
