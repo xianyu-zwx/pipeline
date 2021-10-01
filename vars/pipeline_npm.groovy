@@ -81,6 +81,7 @@ def call(Map map) {
                 }
                 steps {
                     container('nodejs') {
+                        sh "yarn install"
                         sh "yarn run build"
                     }
                 }
