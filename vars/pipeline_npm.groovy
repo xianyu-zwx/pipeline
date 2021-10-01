@@ -48,13 +48,13 @@ def call(Map map) {
                 }
             }
 
-            stage('清空目录') {
+            stage('Delete Dir') {
                 steps {
                     deleteDir()
                 }
             }
 
-            stage('拉取代码') {
+            stage('Check Out') {
                 steps {
                     script {
                         git branch: "${params.BUILD_BRANCH}", credentialsId: 'gitlab', url: map.git
