@@ -18,7 +18,6 @@ def call(Map map) {
             buildDiscarder(logRotator(numToKeepStr: '50'))
             disableConcurrentBuilds()
             timeout(time: 30, unit: 'MINUTES')
-            timestamps()
         }
 
         environment {
