@@ -38,7 +38,7 @@ def call(Map map) {
 
         stages {
 
-            stage('Auth') {
+            stage('认证') {
                 when {
                     expression {
                         return !isDev()
