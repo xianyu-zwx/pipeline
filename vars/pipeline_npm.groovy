@@ -86,13 +86,6 @@ def call(Map map) {
                 }
             }
 
-            stage('Debug') {
-                script {
-                    sh "sleep 999"
-                }
-            }
-
-
         }
 
 
