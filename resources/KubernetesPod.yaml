@@ -41,19 +41,19 @@ spec:
         - cat
       tty: true
       volumeMounts:
-        - name: data_yarn
+        - name: data-yarn
           mountPath: /root/.yarn
-        - name: data_npm
+        - name: data-npm
           mountPath: /root/.npm
 
   volumes:
     - name: data
       hostPath:
         path: /root/.m2
-    - name: data_yarn
+    - name: data-yarn
       hostPath:
         path: /root/.yarn
-    - name: data_npm
+    - name: data-npm
       hostPath:
         path: /root/.npm
     - name: jenkins-docker-cfg
