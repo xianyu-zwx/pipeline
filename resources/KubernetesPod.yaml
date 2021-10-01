@@ -22,9 +22,9 @@ spec:
         - sleep
       args:
         - 99d
-#      volumeMounts:
-#        - name: jenkins-docker-cfg
-#          mountPath: /kaniko/.docker
+      volumeMounts:
+        - name: jenkins-docker-cfg
+          mountPath: /kaniko/.docker
     - name: kubectl
       image: registry.cn-shanghai.aliyuncs.com/mmblue/kubelet:1.18.10
       command:
