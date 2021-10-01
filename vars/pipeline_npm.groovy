@@ -37,7 +37,7 @@ def call(Map map) {
 
         stages {
 
-            stage('输入密钥') {
+            stage('Auth') {
                 when {
                     expression {
                         return !isDev()
@@ -57,7 +57,7 @@ def call(Map map) {
             stage('拉取代码') {
                 steps {
                     script {
-                        git branch: "${branch}", credentialsId: 'gitlab', url: map.git
+                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'gitlab', url: map.git
                     }
                 }
             }
