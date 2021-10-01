@@ -10,11 +10,6 @@ class AppMeta {
                     git: "https://github.com/mogu1986/framework-parent.git"
             ],
             [
-                    app: "feign-spring-boot-starter",
-                    lang: 'jar',
-                    git: 'https://github.com/mogu1986/feign-spring-boot-starter.git'
-            ],
-            [
                     app: "boot",
                     lang: 'boot',
                     artifact: 'target/boot.jar',
@@ -38,60 +33,13 @@ class AppMeta {
                     artifact: 'distribution-service/target/distribution-service.jar',
                     git: 'https://github.com/mogu1986/distribution.git'
             ],
-            [
-                    app: "order",
-                    lang: 'java',
-                    namespace: 'default',
-                    artifact: 'order-service/target/order-service.jar',
-                    git: 'https://github.com/mogu1986/order.git'
-            ],
-            //     start
-            [
-                    app: "mw-parent",
-                    lang: 'jar',
-                    git: 'http://gitlab.top.mw/mw-core/mw-parent.git'
-            ],
-            [
-                    app: "mw-cloud-website",
-                    lang: 'java',
-                    namespace: 'dev',
-                    artifact: 'target/mw-cloud-website.jar',
-                    git: 'http://gitlab.top.mw/mw-website/mw-cloud-website.git'
-            ],
-            //  base
-            [
-                    app: "base",
-                    lang: 'java',
-                    artifact: 'base-service/target/base-service.jar',
-                    git: 'http://gitlab.top.mw/base/base.git'
-            ],
-            // mes
-            [
-                    app: "mw-mes",
-                    lang: 'java',
-                    namespace: 'dev',
-                    artifact: 'mw-mes-web/target/mw-mes-web.jar',
-                    git: 'http://gitlab.top.mw/mes/mw-mes.git'
-            ],
             //  front
-            [
-                    app: "surmax-admin-vue",
-                    lang: 'nodejs',
-                    artifact: 'dist',
-                    git: 'http://gitlab.top.mw/front/surmax-admin-vue.git'
-            ],
             [
                     app: "components",
                     lang: 'nodejs',
                     artifact: 'dist',
                     compile: false,
                     git: 'http://gitlab.top.mw/front/components.git'
-            ],
-            [
-                    app: "mes-manager-vue",
-                    lang: 'nodejs',
-                    artifact: 'dist',
-                    git: 'http://gitlab.top.mw/front/mes-manager-vue.git'
             ],
             [
                     app: "sync-harbor",
