@@ -87,6 +87,14 @@ def call(Map map) {
                 }
             }
 
+            stage('Build with Kaniko') {
+                steps {
+                    configFileProvider([configFile(fileId: "Dockerfile", variable: 'DOCKER_FILE')]) {
+                        sh "/kaniko/executor --context=${WORKSPACE} -f `pwd`/Dockerfile -c `pwd` --build-arg JAR_PATH=${ARTIFACT} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
+                    }
+                }
+            }
+
             stage('Debug') {
                 steps {
                     script {

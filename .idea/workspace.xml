@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="aedbe9d1-1361-4ed0-bef0-8d56331b46e8" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/vars/pipeline_npm.groovy" beforeDir="false" afterPath="$PROJECT_DIR$/vars/pipeline_npm.groovy" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -15,11 +15,11 @@
   </component>
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
-      <file pinned="false" current-in-tab="false">
+      <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/vars/pipeline_boot.groovy">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="628">
-              <caret line="51" selection-start-line="51" selection-end-line="55" selection-end-column="13" />
+            <state relative-caret-position="438">
+              <caret line="81" selection-start-line="81" selection-end-line="87" selection-end-column="13" />
               <folding>
                 <element signature="n#!!doc" expanded="true" />
               </folding>
@@ -27,11 +27,11 @@
           </provider>
         </entry>
       </file>
-      <file pinned="false" current-in-tab="true">
+      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/vars/pipeline_npm.groovy">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="438">
-              <caret line="83" column="40" selection-start-line="83" selection-start-column="40" selection-end-line="83" selection-end-column="40" />
+            <state relative-caret-position="243">
+              <caret line="71" column="23" lean-forward="true" selection-start-line="71" selection-start-column="23" selection-end-line="71" selection-end-column="23" />
               <folding>
                 <element signature="n#!!doc" expanded="true" />
               </folding>
@@ -200,28 +200,7 @@
       <option name="presentableId" value="Default" />
       <updated>1632965212195</updated>
       <workItem from="1632965213463" duration="2587000" />
-      <workItem from="1632997434896" duration="14869000" />
-    </task>
-    <task id="LOCAL-00031" summary="debug">
-      <created>1633010210202</created>
-      <option name="number" value="00031" />
-      <option name="presentableId" value="LOCAL-00031" />
-      <option name="project" value="LOCAL" />
-      <updated>1633010210202</updated>
-    </task>
-    <task id="LOCAL-00032" summary="debug">
-      <created>1633010326611</created>
-      <option name="number" value="00032" />
-      <option name="presentableId" value="LOCAL-00032" />
-      <option name="project" value="LOCAL" />
-      <updated>1633010326611</updated>
-    </task>
-    <task id="LOCAL-00033" summary="debug">
-      <created>1633010545553</created>
-      <option name="number" value="00033" />
-      <option name="presentableId" value="LOCAL-00033" />
-      <option name="project" value="LOCAL" />
-      <updated>1633010545553</updated>
+      <workItem from="1632997434896" duration="15204000" />
     </task>
     <task id="LOCAL-00034" summary="debug">
       <created>1633010655325</created>
@@ -545,11 +524,32 @@
       <option name="project" value="LOCAL" />
       <updated>1633051008435</updated>
     </task>
-    <option name="localTasksCounter" value="80" />
+    <task id="LOCAL-00080" summary="debug">
+      <created>1633051135986</created>
+      <option name="number" value="00080" />
+      <option name="presentableId" value="LOCAL-00080" />
+      <option name="project" value="LOCAL" />
+      <updated>1633051135986</updated>
+    </task>
+    <task id="LOCAL-00081" summary="debug">
+      <created>1633051182823</created>
+      <option name="number" value="00081" />
+      <option name="presentableId" value="LOCAL-00081" />
+      <option name="project" value="LOCAL" />
+      <updated>1633051182823</updated>
+    </task>
+    <task id="LOCAL-00082" summary="debug">
+      <created>1633051644982</created>
+      <option name="number" value="00082" />
+      <option name="presentableId" value="LOCAL-00082" />
+      <option name="project" value="LOCAL" />
+      <updated>1633051644982</updated>
+    </task>
+    <option name="localTasksCounter" value="83" />
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="17456000" />
+    <option name="totallyTimeSpent" value="17791000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="0" y="0" width="1440" height="900" extended-state="0" />
@@ -688,16 +688,6 @@
     <entry file="file://$PROJECT_DIR$/vars/isDev.groovy">
       <provider selected="true" editor-type-id="text-editor" />
     </entry>
-    <entry file="file://$PROJECT_DIR$/vars/pipeline_boot.groovy">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="628">
-          <caret line="51" selection-start-line="51" selection-end-line="55" selection-end-column="13" />
-          <folding>
-            <element signature="n#!!doc" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/src/com/mw/AppMeta.groovy">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="354">
@@ -707,8 +697,18 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/vars/pipeline_npm.groovy">
       <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="243">
+          <caret line="71" column="23" lean-forward="true" selection-start-line="71" selection-start-column="23" selection-end-line="71" selection-end-column="23" />
+          <folding>
+            <element signature="n#!!doc" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/vars/pipeline_boot.groovy">
+      <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="438">
-          <caret line="83" column="40" selection-start-line="83" selection-start-column="40" selection-end-line="83" selection-end-column="40" />
+          <caret line="81" selection-start-line="81" selection-end-line="87" selection-end-column="13" />
           <folding>
             <element signature="n#!!doc" expanded="true" />
           </folding>
