@@ -49,27 +49,23 @@ def call(Map map) {
                 }
             }
 
-            stage('Delete Dir') {
+            stage('清空目录') {
                 steps {
                     deleteDir()
                 }
             }
 
-            stage('CheckOut') {
+            stage('拉取代码') {
                 steps {
                     checkout([$class                           : 'GitSCM', branches: [[name: "${params.BUILD_BRANCH}"]],
                               doGenerateSubmoduleConfigurations: false,
                               extensions                       : [],
                               submoduleCfg                     : [],
                               userRemoteConfigs                : [[credentialsId: 'gitlab', url: map.git ]]])
-//
-//                    container('maven') {
-//                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'gitlab', url: map.git
-//                    }
                 }
             }
 
-            stage('Get a Maven project') {
+            stage('编译') {
                 steps {
                     configFileProvider([configFile(fileId: "maven-global-settings", variable: 'MAVEN_SETTINGS_ENV')]) {
                             container('maven') {
@@ -79,7 +75,7 @@ def call(Map map) {
                 }
             }
 
-            stage('Build with Kaniko') {
+            stage('构建镜像') {
                 steps {
                     configFileProvider([configFile(fileId: "Dockerfile", variable: 'DOCKER_FILE')]) {
                         sh "/kaniko/executor --context=${WORKSPACE} -f ${DOCKER_FILE} --build-arg JAR_PATH=${ARTIFACT} --build-arg JAR_NAME=${APP} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
@@ -87,7 +83,7 @@ def call(Map map) {
                 }
             }
 
-            stage('Deploy') {
+            stage('部署') {
                 steps {
                     configFileProvider([configFile(fileId: "${params.BUILD_ENV}-k8s-config", variable: 'config')]) {
                         container('kubectl') {

@@ -37,7 +37,7 @@ def call(Map map) {
 
         stages {
 
-            stage('Auth') {
+            stage('认证') {
                 when {
                     expression {
                         return !isDev()
@@ -48,13 +48,13 @@ def call(Map map) {
                 }
             }
 
-            stage('Delete Dir') {
+            stage('清空目录') {
                 steps {
                     deleteDir()
                 }
             }
 
-            stage('Check Out') {
+            stage('拉取代码') {
                 steps {
                     script {
                         git branch: "${params.BUILD_BRANCH}", credentialsId: 'gitlab', url: map.git
@@ -73,7 +73,7 @@ def call(Map map) {
 //                }
 //            }
 
-            stage('build') {
+            stage('编译') {
                 when {
                     expression {
                         return isIgnore(map)
@@ -87,7 +87,7 @@ def call(Map map) {
                 }
             }
 
-            stage('Build with Kaniko') {
+            stage('构建镜像') {
                 steps {
                     configFileProvider([configFile(fileId: "Dockerfile", variable: 'DOCKER_FILE')]) {
                         sh "/kaniko/executor --context=${WORKSPACE} -f `pwd`/Dockerfile -c `pwd` --build-arg JAR_PATH=${ARTIFACT} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
@@ -95,7 +95,7 @@ def call(Map map) {
                 }
             }
 
-            stage('Deploy') {
+            stage('部署') {
                 steps {
                     configFileProvider([configFile(fileId: "${params.BUILD_ENV}-k8s-config", variable: 'config')]) {
                         container('kubectl') {
