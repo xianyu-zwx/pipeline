@@ -49,6 +49,7 @@ def call(Map map) {
                         auth()
                         def ps = "${SYNC_TOKEN_PSW}"
                         sh "echo ${SYNC_TOKEN_USR} ${ps}"
+                        sh("curl -u ${SYNC_TOKEN_USR}:${SYNC_TOKEN_PSW} https://example.com/")
                     }
                 }
             }
