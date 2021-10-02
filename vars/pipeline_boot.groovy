@@ -57,15 +57,17 @@ def call(Map map) {
 
             stage('拉取代码') {
                 steps {
-                    checkout([$class                           : 'GitSCM', branches: [[name: "${params.BUILD_BRANCH}"]],
-                              doGenerateSubmoduleConfigurations: false,
-                              extensions                       : [],
-                              submoduleCfg                     : [],
-                              userRemoteConfigs                : [[credentialsId: 'gitlab', url: map.git ]]])
+                    script {
+                        checkout([$class                           : 'GitSCM', branches: [[name: "${params.BUILD_BRANCH}"]],
+                                  doGenerateSubmoduleConfigurations: false,
+                                  extensions                       : [],
+                                  submoduleCfg                     : [],
+                                  userRemoteConfigs                : [[credentialsId: 'gitlab', url: map.git ]]])
 
-                    def projectInfo = readMavenPom file: 'pom.xml'
+                        def projectInfo = readMavenPom file: 'pom.xml'
 
-                    println(projectInfo)
+                        println(projectInfo)
+                    }
                 }
             }
 
