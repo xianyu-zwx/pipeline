@@ -88,7 +88,6 @@ def call(Map map) {
             stage('构建镜像') {
                 steps {
                     configFileProvider([configFile(fileId: "Dockerfile", variable: 'DOCKER_FILE')]) {
-                        sh "sleep 9999"
                         sh "/kaniko/executor --context=${WORKSPACE} -f ${DOCKER_FILE} --build-arg JAR_PATH=${env.ARTIFACT} --build-arg JAR_NAME=${APP} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
                     }
                 }
