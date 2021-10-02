@@ -26,7 +26,7 @@ def call(Map map) {
             LANG = "${map.lang}"
             APP_PORT = "${map.appPort}"
             GROUP= "${map.group}"
-//            ARTIFACT = "${map.artifact}"
+            ARTIFACT = "${map.artifact}"
             NS = "${map.namespace}"
             IMAGE_NAME = "registry.cn-shanghai.aliyuncs.com/mmblue/${JOB_NAME}:${BUILD_ID}"
         }
@@ -64,13 +64,13 @@ def call(Map map) {
                                   submoduleCfg                     : [],
                                   userRemoteConfigs                : [[credentialsId: 'gitlab', url: map.git ]]])
 
-                        def projectInfo = readMavenPom file: 'pom.xml'
-
-                        println("app_version: ${projectInfo.version}")
-                        println("artifactId : ${projectInfo.artifactId}")
-
-                        env.ARTIFACT = "target/${projectInfo.artifactId}-${projectInfo.version}.jar"
-                        log.debug("ARTIFACT= ${env.ARTIFACT}")
+//                        def projectInfo = readMavenPom file: 'pom.xml'
+//
+//                        println("app_version: ${projectInfo.version}")
+//                        println("artifactId : ${projectInfo.artifactId}")
+//
+//                        env.ARTIFACT = "target/${projectInfo.artifactId}-${projectInfo.version}.jar"
+//                        log.debug("ARTIFACT= ${env.ARTIFACT}")
                     }
                 }
             }
