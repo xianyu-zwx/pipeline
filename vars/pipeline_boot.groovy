@@ -26,7 +26,7 @@ def call(Map map) {
             LANG = "${map.lang}"
             APP_PORT = "${map.appPort}"
             GROUP= "${map.group}"
-            ARTIFACT = "${map.artifact}"
+//            ARTIFACT = "${map.artifact}"
             NS = "${map.namespace}"
             IMAGE_NAME = "registry.cn-shanghai.aliyuncs.com/mmblue/${JOB_NAME}:${BUILD_ID}"
         }
@@ -88,7 +88,7 @@ def call(Map map) {
             stage('构建镜像') {
                 steps {
                     configFileProvider([configFile(fileId: "Dockerfile", variable: 'DOCKER_FILE')]) {
-                        sh "/kaniko/executor --context=${WORKSPACE} -f ${DOCKER_FILE} --build-arg JAR_PATH=${ARTIFACT} --build-arg JAR_NAME=${APP} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
+                        sh "/kaniko/executor --context=${WORKSPACE} -f ${DOCKER_FILE} --build-arg JAR_PATH=${env.ARTIFACT} --build-arg JAR_NAME=${APP} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
                     }
                 }
             }
