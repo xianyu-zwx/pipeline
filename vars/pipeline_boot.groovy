@@ -66,7 +66,8 @@ def call(Map map) {
 
                         def projectInfo = readMavenPom file: 'pom.xml'
 
-                        println(projectInfo)
+                        println("app_version: ${projectInfo.version}")
+                        println("artifactId : ${projectInfo.artifactId}")
                     }
                 }
             }
