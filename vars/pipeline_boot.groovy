@@ -62,6 +62,10 @@ def call(Map map) {
                               extensions                       : [],
                               submoduleCfg                     : [],
                               userRemoteConfigs                : [[credentialsId: 'gitlab', url: map.git ]]])
+
+                    def projectInfo = readMavenPom file: 'pom.xml'
+
+                    println(projectInfo)
                 }
             }
 

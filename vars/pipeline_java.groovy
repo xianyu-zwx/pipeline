@@ -65,10 +65,6 @@ def call(Map map) {
                         log.debug("选择的分支: ${params.BUILD_BRANCH}")
                         log.debug("App 元数据: ${map}")
                         git branch: "${params.BUILD_BRANCH}", credentialsId: 'gitlab', url: map.git
-
-                        def projectInfo = readMavenPom file: 'pom.xml'
-
-                        println(projectInfo)
                     }
                 }
             }
