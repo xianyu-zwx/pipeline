@@ -33,6 +33,13 @@ class AppMeta {
                     artifact: 'distribution-service/target/distribution-service.jar',
                     git: 'https://github.com/mogu1986/distribution.git'
             ],
+            [
+                    app: "devops-core",
+                    lang: 'boot',
+                    artifact: 'devops-core/target/devops-core.jar',
+                    namespace: 'devops',
+                    git: 'https://gitee.com/mmbluex/devops.git'
+            ],
             //  front
             [
                     app: "components",
