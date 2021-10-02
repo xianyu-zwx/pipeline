@@ -69,7 +69,7 @@ def call(Map map) {
                         println("app_version: ${projectInfo.version}")
                         println("artifactId : ${projectInfo.artifactId}")
 
-                        env.ARTIFACT = "${projectInfo.artifactId}-${projectInfo.version}.jar"
+                        env.ARTIFACT = "target/${projectInfo.artifactId}-${projectInfo.version}.jar"
                         log.debug("ARTIFACT= ${env.ARTIFACT}")
                     }
                 }
