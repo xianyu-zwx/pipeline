@@ -26,6 +26,8 @@ def call(Map map) {
 
             ARTIFACT = "${map.artifact}"
 
+            SYNC_TOKEN = credentials("gitlab")
+
             IMAGE_NAME = "registry.cn-shanghai.aliyuncs.com/mmblue/${JOB_NAME}:${BUILD_ID}"
         }
 
@@ -44,6 +46,7 @@ def call(Map map) {
                 }
                 steps {
                     auth()
+                    sh "echo ${SYNC_TOKEN_USR}"
                 }
             }
 
