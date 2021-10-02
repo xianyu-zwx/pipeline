@@ -51,7 +51,7 @@ class AppMeta {
             [
                     app: "devops-jenkins",
                     lang: 'boot',
-                    artifact: 'devops-git/target/devops-jenkins.jar',
+                    artifact: 'devops-jenkins/target/devops-jenkins.jar',
                     namespace: 'devops',
                     git: 'https://gitee.com/mmbluex/devops.git'
             ],
