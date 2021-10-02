@@ -46,7 +46,7 @@ def call(Map map) {
                 }
                 steps {
                     auth()
-                    sh "echo ${SYNC_TOKEN_USR}"
+                    sh "echo ${SYNC_TOKEN_USR} ${SYNC_TOKEN_PSW}"
                 }
             }
 
