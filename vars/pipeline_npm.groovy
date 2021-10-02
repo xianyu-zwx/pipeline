@@ -23,11 +23,7 @@ def call(Map map) {
         environment {
             APP = "${map.app}"
             LANG = "${map.lang}"
-
             ARTIFACT = "${map.artifact}"
-
-            SYNC_TOKEN = credentials("gitlab")
-
             IMAGE_NAME = "registry.cn-shanghai.aliyuncs.com/mmblue/${JOB_NAME}:${BUILD_ID}"
         }
 
@@ -47,9 +43,6 @@ def call(Map map) {
                 steps {
                     script {
                         auth()
-                        def ps = "${SYNC_TOKEN_PSW}"
-                        sh "echo ${SYNC_TOKEN_USR} ${ps}"
-                        sh("curl -u ${SYNC_TOKEN_USR}:${SYNC_TOKEN_PSW} https://example.com/")
                     }
                 }
             }
