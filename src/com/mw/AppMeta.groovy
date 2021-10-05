@@ -39,7 +39,7 @@ class AppMeta {
                     lang: 'boot',
                     artifact: 'devops-core/target/devops-core.jar',
                     namespace: 'devops',
-                    git: 'https://gitee.com/mmbluex/devops.git'
+                    git: 'git@gitee.com:mmbluex/devops.git'
             ],
             [
                     app: "devops-git",
