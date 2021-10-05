@@ -46,14 +46,14 @@ class AppMeta {
                     lang: 'boot',
                     artifact: 'devops-git/target/devops-git.jar',
                     namespace: 'devops',
-                    git: 'https://gitee.com/mmbluex/devops.git'
+                    git: 'git@gitee.com:mmbluex/devops.git'
             ],
             [
                     app: "devops-jenkins",
                     lang: 'boot',
                     artifact: 'devops-jenkins/target/devops-jenkins.jar',
                     namespace: 'devops',
-                    git: 'https://gitee.com/mmbluex/devops.git'
+                    git: 'git@gitee.com:mmbluex/devops.git'
             ],
             //  front
             [
