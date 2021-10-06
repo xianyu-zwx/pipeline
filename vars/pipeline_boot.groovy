@@ -38,24 +38,24 @@ def call(Map map) {
 
         stages {
 
-//            stage('Auth') {
-//                when {
-//                    expression {
-//                        return !isDev()
-//                    }
-//                }
-//                steps {
-//                    auth()
-//                }
-//            }
+            stage('认证') {
+                when {
+                    expression {
+                        return !isDev()
+                    }
+                }
+                steps {
+                    auth()
+                }
+            }
 
-            stage('del') {
+            stage('清空目录') {
                 steps {
                     deleteDir()
                 }
             }
 
-            stage('checkout') {
+            stage('拉取代码') {
                 steps {
                     script {
                         checkout([$class                           : 'GitSCM', branches: [[name: "${params.BUILD_BRANCH}"]],
@@ -76,7 +76,7 @@ def call(Map map) {
                 }
             }
 
-            stage('build') {
+            stage('编译') {
                 steps {
                     configFileProvider([configFile(fileId: "maven-global-settings", variable: 'MAVEN_SETTINGS_ENV')]) {
                         container('maven') {
@@ -86,7 +86,7 @@ def call(Map map) {
                 }
             }
 
-            stage('makefile') {
+            stage('构建镜像') {
                 steps {
                     configFileProvider([configFile(fileId: "Dockerfile", variable: 'DOCKER_FILE')]) {
                         sh "/kaniko/executor --context=${WORKSPACE} -f ${DOCKER_FILE} --build-arg JAR_PATH=${env.ARTIFACT} --build-arg JAR_NAME=${APP} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
@@ -94,7 +94,7 @@ def call(Map map) {
                 }
             }
 
-            stage('deploy') {
+            stage('部署') {
                 environment {
                     AN_KUBE_CONFIG = credentials("${params.BUILD_ENV}-kubeconfig")
                 }
