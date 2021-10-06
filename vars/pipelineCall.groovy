@@ -8,7 +8,7 @@ def call(String app="${JOB_NAME}", String lang = "${JOB_NAME}") {
         lang = params.get('lang')
         log.debug("${app} 查找结果 : ${params}")
 
-        putSonar(params)
+//        putSonar(params)
     }
 
     log.debug("lang : ${lang}")
