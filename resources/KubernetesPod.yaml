@@ -6,7 +6,7 @@ metadata:
 spec:
   imagePullSecrets:
     - name: regsecret
-  serviceAccount: jenkins
+  serviceAccount: jenkinsx
   containers:
     - name: maven
       image: maven:3.8.1-jdk-8
