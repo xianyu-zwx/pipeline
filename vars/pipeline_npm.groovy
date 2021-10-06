@@ -94,15 +94,29 @@ def call(Map map) {
                 }
             }
 
+//            stage('部署') {
+//                steps {
+//                    configFileProvider([configFile(fileId: "${params.BUILD_ENV}-k8s-config", variable: 'config')]) {
+//                        container('kubectl') {
+//                            sh "kubectl --kubeconfig ${config} -n devops set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
+//                        }
+//                    }
+//                }
+//            }
+
             stage('部署') {
+                environment {
+                    AN_KUBE_CONFIG = credentials("${params.BUILD_ENV}-kubeconfig")
+                }
                 steps {
-                    configFileProvider([configFile(fileId: "${params.BUILD_ENV}-k8s-config", variable: 'config')]) {
-                        container('kubectl') {
-                            sh "kubectl --kubeconfig ${config} -n devops set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
+                    container('kubectl') {
+                        script {
+                            sh "kubectl --kubeconfig ${AN_KUBE_CONFIG} -n ${env.NS} set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
                         }
                     }
                 }
             }
+
 
         }
 
