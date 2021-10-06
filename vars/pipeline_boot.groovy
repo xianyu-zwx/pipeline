@@ -55,7 +55,7 @@ def call(Map map) {
                 }
             }
 
-            stage('拉取代码') {
+            stage('checkout') {
                 steps {
                     script {
                         checkout([$class                           : 'GitSCM', branches: [[name: "${params.BUILD_BRANCH}"]],
@@ -76,7 +76,7 @@ def call(Map map) {
                 }
             }
 
-            stage('编译') {
+            stage('build') {
                 steps {
                     configFileProvider([configFile(fileId: "maven-global-settings", variable: 'MAVEN_SETTINGS_ENV')]) {
                         container('maven') {
@@ -86,7 +86,7 @@ def call(Map map) {
                 }
             }
 
-            stage('构建镜像') {
+            stage('makefile') {
                 steps {
                     configFileProvider([configFile(fileId: "Dockerfile", variable: 'DOCKER_FILE')]) {
                         sh "/kaniko/executor --context=${WORKSPACE} -f ${DOCKER_FILE} --build-arg JAR_PATH=${env.ARTIFACT} --build-arg JAR_NAME=${APP} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
@@ -94,7 +94,7 @@ def call(Map map) {
                 }
             }
 
-            stage('部署') {
+            stage('deploy') {
                 environment {
                     AN_KUBE_CONFIG = credentials("${params.BUILD_ENV}-kubeconfig")
                 }
