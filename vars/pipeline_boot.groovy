@@ -100,7 +100,7 @@ def call(Map map) {
                 steps {
 //                    configFileProvider([configFile(fileId: "${params.BUILD_ENV}-kubeconfig", variable: 'config')]) {
                         container('kubectl') {
-                            sh "kubectl --kubeconfig ${env.k8s} -n ${env.NS} set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
+                            sh "kubectl --kubeconfig ${k8s} -n ${env.NS} set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
                         }
 //                    }
                 }
