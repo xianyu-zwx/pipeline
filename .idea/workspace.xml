@@ -3,6 +3,7 @@
   <component name="ChangeListManager">
     <list default="true" id="aedbe9d1-1361-4ed0-bef0-8d56331b46e8" name="Default Changelist" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vars/pipeline_npm.groovy" beforeDir="false" afterPath="$PROJECT_DIR$/vars/pipeline_npm.groovy" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -15,11 +16,23 @@
   </component>
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
-      <file pinned="false" current-in-tab="true">
+      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/vars/pipeline_boot.groovy">
           <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="438">
+              <caret line="96" selection-start-line="96" selection-end-line="107" selection-end-column="13" />
+              <folding>
+                <element signature="n#!!doc" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/vars/pipeline_npm.groovy">
+          <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="528">
-              <caret line="103" selection-start-line="103" selection-end-line="103" />
+              <caret line="113" column="80" selection-start-line="113" selection-start-column="80" selection-end-line="113" selection-end-column="80" />
               <folding>
                 <element signature="n#!!doc" expanded="true" />
               </folding>
@@ -102,10 +115,10 @@
         <option value="$PROJECT_DIR$/vars/isIgnore.groovy" />
         <option value="$PROJECT_DIR$/README.md" />
         <option value="$PROJECT_DIR$/resources/KubernetesPod.yaml" />
-        <option value="$PROJECT_DIR$/vars/pipeline_npm.groovy" />
         <option value="$PROJECT_DIR$/src/com/mw/AppMeta.groovy" />
         <option value="$PROJECT_DIR$/vars/pipeline_java.groovy" />
         <option value="$PROJECT_DIR$/vars/pipeline_boot.groovy" />
+        <option value="$PROJECT_DIR$/vars/pipeline_npm.groovy" />
       </list>
     </option>
   </component>
@@ -205,21 +218,7 @@
       <workItem from="1633138933354" duration="2402000" />
       <workItem from="1633163391799" duration="4376000" />
       <workItem from="1633231835563" duration="542000" />
-      <workItem from="1633446995733" duration="2878000" />
-    </task>
-    <task id="LOCAL-00076" summary="debug">
-      <created>1633050791242</created>
-      <option name="number" value="00076" />
-      <option name="presentableId" value="LOCAL-00076" />
-      <option name="project" value="LOCAL" />
-      <updated>1633050791242</updated>
-    </task>
-    <task id="LOCAL-00077" summary="debug">
-      <created>1633050847365</created>
-      <option name="number" value="00077" />
-      <option name="presentableId" value="LOCAL-00077" />
-      <option name="project" value="LOCAL" />
-      <updated>1633050847365</updated>
+      <workItem from="1633446995733" duration="3333000" />
     </task>
     <task id="LOCAL-00078" summary="debug">
       <created>1633050920724</created>
@@ -550,11 +549,25 @@
       <option name="project" value="LOCAL" />
       <updated>1633511137141</updated>
     </task>
-    <option name="localTasksCounter" value="125" />
+    <task id="LOCAL-00125" summary="debug">
+      <created>1633511397720</created>
+      <option name="number" value="00125" />
+      <option name="presentableId" value="LOCAL-00125" />
+      <option name="project" value="LOCAL" />
+      <updated>1633511397721</updated>
+    </task>
+    <task id="LOCAL-00126" summary="debug">
+      <created>1633511651484</created>
+      <option name="number" value="00126" />
+      <option name="presentableId" value="LOCAL-00126" />
+      <option name="project" value="LOCAL" />
+      <updated>1633511651484</updated>
+    </task>
+    <option name="localTasksCounter" value="127" />
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="34188000" />
+    <option name="totallyTimeSpent" value="34643000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="0" y="0" width="1440" height="900" extended-state="0" />
@@ -599,18 +612,6 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="debug" />
     <option name="LAST_COMMIT_MESSAGE" value="debug" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/vars/pipeline_boot.groovy</url>
-          <line>99</line>
-          <properties />
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
   <component name="editorHistoryManager">
     <entry file="file://$PROJECT_DIR$/vars/auth.groovy">
@@ -705,16 +706,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/vars/pipeline_npm.groovy">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="169">
-          <caret line="47" column="13" lean-forward="true" selection-start-line="47" selection-start-column="13" selection-end-line="47" selection-end-column="13" />
-          <folding>
-            <element signature="n#!!doc" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/resources/KubernetesPod.yaml">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="420">
@@ -767,8 +758,18 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/vars/pipeline_boot.groovy">
       <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="438">
+          <caret line="96" selection-start-line="96" selection-end-line="107" selection-end-column="13" />
+          <folding>
+            <element signature="n#!!doc" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/vars/pipeline_npm.groovy">
+      <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="528">
-          <caret line="103" selection-start-line="103" selection-end-line="103" />
+          <caret line="113" column="80" selection-start-line="113" selection-start-column="80" selection-end-line="113" selection-end-column="80" />
           <folding>
             <element signature="n#!!doc" expanded="true" />
           </folding>

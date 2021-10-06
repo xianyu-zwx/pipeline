@@ -111,7 +111,7 @@ def call(Map map) {
                 steps {
                     container('kubectl') {
                         script {
-                            sh "kubectl --kubeconfig ${AN_KUBE_CONFIG} -n ${env.NS} set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
+                            sh "kubectl --kubeconfig ${AN_KUBE_CONFIG} -n devops set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
                         }
                     }
                 }
