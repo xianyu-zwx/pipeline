@@ -38,16 +38,16 @@ def call(Map map) {
 
         stages {
 
-            stage('Auth') {
-                when {
-                    expression {
-                        return !isDev()
-                    }
-                }
-                steps {
-                    auth()
-                }
-            }
+//            stage('Auth') {
+//                when {
+//                    expression {
+//                        return !isDev()
+//                    }
+//                }
+//                steps {
+//                    auth()
+//                }
+//            }
 
             stage('清空目录') {
                 steps {
