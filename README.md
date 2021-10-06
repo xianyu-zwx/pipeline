@@ -103,7 +103,7 @@ ID: maven-global-settings
     <server>
         <id>rdc-releases</id>
         <username></username>
-        <password>)yyP)MAeQl]d</password>
+        <password></password>
     </server>
     <server>
         <id>rdc-snapshots</id>
