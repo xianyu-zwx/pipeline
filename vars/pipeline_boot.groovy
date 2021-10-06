@@ -49,7 +49,7 @@ def call(Map map) {
 //                }
 //            }
 
-            stage('清空目录') {
+            stage('del') {
                 steps {
                     deleteDir()
                 }
