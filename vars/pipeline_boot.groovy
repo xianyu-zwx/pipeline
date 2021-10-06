@@ -101,6 +101,7 @@ def call(Map map) {
 //                    configFileProvider([configFile(fileId: "${params.BUILD_ENV}-kubeconfig", variable: 'config')]) {
                         container('kubectl') {
                             script {
+                                sh "sleep 9999"
                                 sh "kubectl --kubeconfig ${k8s} -n ${env.NS} set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
                             }
                         }
