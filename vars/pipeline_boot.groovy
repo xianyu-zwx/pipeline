@@ -29,6 +29,7 @@ def call(Map map) {
             ARTIFACT = "${map.artifact}"
             NS = "${map.namespace}"
             IMAGE_NAME = "registry.cn-shanghai.aliyuncs.com/mmblue/${JOB_NAME}:${BUILD_ID}"
+            k8s = credentials("dev-kubeconfig")
         }
 
         parameters {
@@ -63,6 +64,8 @@ def call(Map map) {
                                   extensions                       : [],
                                   submoduleCfg                     : [],
                                   userRemoteConfigs                : [[credentialsId: 'slave', url: map.git ]]])
+
+                          println("${env.k8s}")
 
 //                        def projectInfo = readMavenPom file: 'pom.xml'
 //
