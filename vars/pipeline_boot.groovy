@@ -29,7 +29,6 @@ def call(Map map) {
             ARTIFACT = "${map.artifact}"
             NS = "${map.namespace}"
             IMAGE_NAME = "registry.cn-shanghai.aliyuncs.com/mmblue/${JOB_NAME}:${BUILD_ID}"
-            k8s = credentials("dev-kubeconfig")
         }
 
         parameters {
@@ -59,13 +58,12 @@ def call(Map map) {
             stage('拉取代码') {
                 steps {
                     script {
-//                        checkout([$class                           : 'GitSCM', branches: [[name: "${params.BUILD_BRANCH}"]],
-//                                  doGenerateSubmoduleConfigurations: false,
-//                                  extensions                       : [],
-//                                  submoduleCfg                     : [],
-//                                  userRemoteConfigs                : [[credentialsId: 'slave', url: map.git ]]])
+                        checkout([$class                           : 'GitSCM', branches: [[name: "${params.BUILD_BRANCH}"]],
+                                  doGenerateSubmoduleConfigurations: false,
+                                  extensions                       : [],
+                                  submoduleCfg                     : [],
+                                  userRemoteConfigs                : [[credentialsId: 'slave', url: map.git ]]])
 
-                          println("${k8s}")
 
 //                        def projectInfo = readMavenPom file: 'pom.xml'
 //
@@ -78,33 +76,34 @@ def call(Map map) {
                 }
             }
 
-//            stage('编译') {
-//                steps {
-//                    configFileProvider([configFile(fileId: "maven-global-settings", variable: 'MAVEN_SETTINGS_ENV')]) {
-//                        container('maven') {
-//                            sh "mvn -s ${MAVEN_SETTINGS_ENV} deploy -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
-//                        }
-//                    }
-//                }
-//            }
+            stage('编译') {
+                steps {
+                    configFileProvider([configFile(fileId: "maven-global-settings", variable: 'MAVEN_SETTINGS_ENV')]) {
+                        container('maven') {
+                            sh "mvn -s ${MAVEN_SETTINGS_ENV} deploy -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
+                        }
+                    }
+                }
+            }
 
-//            stage('构建镜像') {
-//                steps {
-//                    configFileProvider([configFile(fileId: "Dockerfile", variable: 'DOCKER_FILE')]) {
-//                        sh "/kaniko/executor --context=${WORKSPACE} -f ${DOCKER_FILE} --build-arg JAR_PATH=${env.ARTIFACT} --build-arg JAR_NAME=${APP} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
-//                    }
-//                }
-//            }
+            stage('构建镜像') {
+                steps {
+                    configFileProvider([configFile(fileId: "Dockerfile", variable: 'DOCKER_FILE')]) {
+                        sh "/kaniko/executor --context=${WORKSPACE} -f ${DOCKER_FILE} --build-arg JAR_PATH=${env.ARTIFACT} --build-arg JAR_NAME=${APP} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
+                    }
+                }
+            }
 
             stage('部署') {
+                environment {
+                    AN_KUBE_CONFIG = credentials("${params.BUILD_ENV}-kubeconfig")
+                }
                 steps {
-//                    configFileProvider([configFile(fileId: "${params.BUILD_ENV}-kubeconfig", variable: 'config')]) {
-                        container('kubectl') {
-                            script {
-                                sh "kubectl --kubeconfig ${k8s} -n ${env.NS} set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
-                            }
+                    container('kubectl') {
+                        script {
+                            sh "kubectl --kubeconfig ${AN_KUBE_CONFIG} -n ${env.NS} set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
                         }
-//                    }
+                    }
                 }
             }
 

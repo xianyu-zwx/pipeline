@@ -18,8 +18,8 @@
       <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/vars/pipeline_boot.groovy">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="1451">
-              <caret line="104" column="23" lean-forward="true" selection-start-line="104" selection-start-column="23" selection-end-line="104" selection-end-column="23" />
+            <state relative-caret-position="528">
+              <caret line="103" selection-start-line="103" selection-end-line="103" />
               <folding>
                 <element signature="n#!!doc" expanded="true" />
               </folding>
@@ -205,28 +205,7 @@
       <workItem from="1633138933354" duration="2402000" />
       <workItem from="1633163391799" duration="4376000" />
       <workItem from="1633231835563" duration="542000" />
-      <workItem from="1633446995733" duration="2482000" />
-    </task>
-    <task id="LOCAL-00073" summary="debug">
-      <created>1633050016048</created>
-      <option name="number" value="00073" />
-      <option name="presentableId" value="LOCAL-00073" />
-      <option name="project" value="LOCAL" />
-      <updated>1633050016049</updated>
-    </task>
-    <task id="LOCAL-00074" summary="debug">
-      <created>1633050366732</created>
-      <option name="number" value="00074" />
-      <option name="presentableId" value="LOCAL-00074" />
-      <option name="project" value="LOCAL" />
-      <updated>1633050366733</updated>
-    </task>
-    <task id="LOCAL-00075" summary="debug">
-      <created>1633050739125</created>
-      <option name="number" value="00075" />
-      <option name="presentableId" value="LOCAL-00075" />
-      <option name="project" value="LOCAL" />
-      <updated>1633050739125</updated>
+      <workItem from="1633446995733" duration="2878000" />
     </task>
     <task id="LOCAL-00076" summary="debug">
       <created>1633050791242</created>
@@ -550,11 +529,32 @@
       <option name="project" value="LOCAL" />
       <updated>1633509895197</updated>
     </task>
-    <option name="localTasksCounter" value="122" />
+    <task id="LOCAL-00122" summary="debug">
+      <created>1633510802497</created>
+      <option name="number" value="00122" />
+      <option name="presentableId" value="LOCAL-00122" />
+      <option name="project" value="LOCAL" />
+      <updated>1633510802497</updated>
+    </task>
+    <task id="LOCAL-00123" summary="debug">
+      <created>1633510874156</created>
+      <option name="number" value="00123" />
+      <option name="presentableId" value="LOCAL-00123" />
+      <option name="project" value="LOCAL" />
+      <updated>1633510874156</updated>
+    </task>
+    <task id="LOCAL-00124" summary="debug">
+      <created>1633511137141</created>
+      <option name="number" value="00124" />
+      <option name="presentableId" value="LOCAL-00124" />
+      <option name="project" value="LOCAL" />
+      <updated>1633511137141</updated>
+    </task>
+    <option name="localTasksCounter" value="125" />
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="33792000" />
+    <option name="totallyTimeSpent" value="34188000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="0" y="0" width="1440" height="900" extended-state="0" />
@@ -767,8 +767,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/vars/pipeline_boot.groovy">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="1451">
-          <caret line="104" column="23" lean-forward="true" selection-start-line="104" selection-start-column="23" selection-end-line="104" selection-end-column="23" />
+        <state relative-caret-position="528">
+          <caret line="103" selection-start-line="103" selection-end-line="103" />
           <folding>
             <element signature="n#!!doc" expanded="true" />
           </folding>
