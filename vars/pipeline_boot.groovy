@@ -62,7 +62,7 @@ def call(Map map) {
                                   doGenerateSubmoduleConfigurations: false,
                                   extensions                       : [],
                                   submoduleCfg                     : [],
-                                  userRemoteConfigs                : [[credentialsId: 'ssh', url: map.git ]]])
+                                  userRemoteConfigs                : [[credentialsId: 'git', url: map.git ]]])
 
 
 //                        def projectInfo = readMavenPom file: 'pom.xml'
