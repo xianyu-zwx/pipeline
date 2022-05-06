@@ -58,7 +58,7 @@ def call(Map map) {
             stage('拉取代码') {
                 steps {
                     script {
-                        sh "sleep 999999"
+//                        sh "sleep 999999"
                         checkout([$class                           : 'GitSCM', branches: [[name: "${params.BUILD_BRANCH}"]],
                                   doGenerateSubmoduleConfigurations: false,
                                   extensions                       : [],
