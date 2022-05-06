@@ -28,7 +28,7 @@ def call(Map map) {
             GROUP= "${map.group}"
             ARTIFACT = "${map.artifact}"
             NS = "${map.namespace}"
-            IMAGE_NAME = "registry.cn-shanghai.aliyuncs.com/mmblue/${JOB_NAME}:${BUILD_ID}"
+            IMAGE_NAME = "swr.cn-north-4.myhuaweicloud.com/g84245587/${JOB_NAME}:${BUILD_ID}"
         }
 
         parameters {
