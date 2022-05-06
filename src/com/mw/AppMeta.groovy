@@ -14,8 +14,8 @@ class AppMeta {
                     lang: 'boot',
                     artifact: 'target/boot.jar',
                     namespace: 'devops',
-//                    git: 'git@gitee.com:mmbluex/boot.git'
-                    git: 'git@github.com:mogu1986/boot.git'
+                    git: 'git@gitee.com:mmbluex/boot.git'
+//                    git: 'git@github.com:mogu1986/boot.git'
             ],
             [
                     app: "jenkins-vue",
