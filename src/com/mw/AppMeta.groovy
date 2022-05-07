@@ -80,6 +80,13 @@ class AppMeta {
                 git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
             ],
             [
+                app: "xc-service-manage-order",
+                namespace: 'devops',
+                lang: 'boot',
+                artifact: 'xc-service-manage-order/target/xc-service-manage-order.jar',
+                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
+            ],
+            [
                 app: "redis-spring-boot-starter",
                 lang: 'jar',
                 git: 'https://github.com/mogu1986/redis-spring-boot-starter.git'
