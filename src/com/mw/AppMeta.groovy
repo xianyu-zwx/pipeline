@@ -31,6 +31,13 @@ class AppMeta {
                 git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
             ],
             [
+                app: "xc-service-base-filesystem",
+                namespace: 'devops',
+                lang: 'boot',
+                artifact: 'xc-service-base-filesystem/target/xc-service-base-filesystem.jar',
+                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
+            ],
+            [
                 app: "redis-spring-boot-starter",
                 lang: 'jar',
                 git: 'https://github.com/mogu1986/redis-spring-boot-starter.git'
