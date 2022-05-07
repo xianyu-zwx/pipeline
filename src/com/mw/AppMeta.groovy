@@ -24,6 +24,13 @@ class AppMeta {
                 git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
             ],
             [
+                app: "xc-govern-gateway",
+                namespace: 'devops',
+                lang: 'boot',
+                artifact: 'xc-govern-gateway/target/xc-govern-gateway.jar',
+                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
+            ],
+            [
                 app: "redis-spring-boot-starter",
                 lang: 'jar',
                 git: 'https://github.com/mogu1986/redis-spring-boot-starter.git'
