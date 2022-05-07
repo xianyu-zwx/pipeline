@@ -18,6 +18,7 @@ class AppMeta {
             ],
             [
                 app: "xc-govern-center",
+                namespace: 'devops',
                 lang: 'boot',
                 artifact: 'xc-govern-center/target/xc-govern-center.jar',
                 git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
