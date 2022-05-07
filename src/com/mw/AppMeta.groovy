@@ -5,72 +5,71 @@ class AppMeta {
     def meta = [
             //  jar
             [
-                    app: "framework-parent",
-                    lang: "jar",
-                    git: "https://github.com/mogu1986/framework-parent.git"
+                app: "framework-parent",
+                lang: "jar",
+                git: "https://github.com/mogu1986/framework-parent.git"
             ],
             [
-                    app: "boot",
-                    lang: 'boot',
-                    artifact: 'target/boot.jar',
-                    namespace: 'devops',
-                    git: 'git@gitee.com:mmbluex/boot.git'
-//                    git: 'git@github.com:mogu1986/boot.git'
+                app: "boot",
+                lang: 'boot',
+                artifact: 'target/boot.jar',
+                namespace: 'devops',
+                git: 'git@gitee.com:mmbluex/boot.git'
             ],
             [
-                    app: "jenkins-vue",
-                    lang: 'npm',
-                    artifact: 'dist',
-                    git: 'https://gitee.com/mmbluex/jenkins-vue.git'
+                app: "xc-govern-center",
+                lang: 'boot',
+                artifact: 'xc-govern-center/target/xc-govern-center.jar',
+                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
             ],
             [
-                    app: "redis-spring-boot-starter",
-                    lang: 'jar',
-                    git: 'https://github.com/mogu1986/redis-spring-boot-starter.git'
+                app: "redis-spring-boot-starter",
+                lang: 'jar',
+                git: 'https://github.com/mogu1986/redis-spring-boot-starter.git'
             ],
             [
-                    app: "distribution",
-                    lang: 'java',
-                    namespace: 'default',
-                    artifact: 'distribution-service/target/distribution-service.jar',
-                    git: 'https://github.com/mogu1986/distribution.git'
+                app: "distribution",
+                lang: 'java',
+                namespace: 'default',
+                artifact: 'distribution-service/target/distribution-service.jar',
+                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
             ],
             [
-                    app: "devops-core",
-                    lang: 'boot',
-                    artifact: 'devops-core/target/devops-core.jar',
-                    namespace: 'devops',
-                    git: 'git@gitee.com:mmbluex/devops.git'
+                app: "devops-core",
+                lang: 'boot',
+                artifact: 'devops-core/target/devops-core.jar',
+                namespace: 'devops',
+                git: 'git@gitee.com:mmbluex/devops.git'
             ],
             [
-                    app: "devops-git",
-                    lang: 'boot',
-                    artifact: 'devops-git/target/devops-git.jar',
-                    namespace: 'devops',
-                    git: 'git@gitee.com:mmbluex/devops.git'
+                app: "devops-git",
+                lang: 'boot',
+                artifact: 'devops-git/target/devops-git.jar',
+                namespace: 'devops',
+                git: 'git@gitee.com:mmbluex/devops.git'
             ],
             [
-                    app: "devops-jenkins",
-                    lang: 'boot',
-                    artifact: 'devops-jenkins/target/devops-jenkins.jar',
-                    namespace: 'devops',
-                    git: 'git@gitee.com:mmbluex/devops.git'
+                app: "devops-jenkins",
+                lang: 'boot',
+                artifact: 'devops-jenkins/target/devops-jenkins.jar',
+                namespace: 'devops',
+                git: 'git@gitee.com:mmbluex/devops.git'
             ],
             //  front
             [
-                    app: "components",
-                    lang: 'nodejs',
-                    artifact: 'dist',
-                    compile: false,
-                    git: 'http://gitlab.top.mw/front/components.git'
+                app: "components",
+                lang: 'nodejs',
+                artifact: 'dist',
+                compile: false,
+                git: 'http://gitlab.top.mw/front/components.git'
             ],
             [
-                    app: "sync-harbor",
-                    lang: 'sync-harbor'
+                app: "sync-harbor",
+                lang: 'sync-harbor'
             ],
             [
-                    app: "release",
-                    lang: 'release'
+                app: "release",
+                lang: 'release'
             ]
     ]
 
