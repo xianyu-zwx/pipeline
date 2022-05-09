@@ -24,7 +24,7 @@ def call(Map map) {
             APP = "${map.app}"
             LANG = "${map.lang}"
             ARTIFACT = "${map.artifact}"
-            IMAGE_NAME = "registry.cn-shanghai.aliyuncs.com/mmblue/${JOB_NAME}:${BUILD_ID}"
+            IMAGE_NAME = "swr.cn-north-4.myhuaweicloud.com/g84245587/${JOB_NAME}:${BUILD_ID}"
         }
 
         parameters {
@@ -56,21 +56,10 @@ def call(Map map) {
             stage('拉取代码') {
                 steps {
                     script {
-                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'slave', url: map.git
+                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'ssh', url: map.git
                     }
                 }
             }
-
-//            stage('拉取配置') {
-//                steps {
-//                    script {
-//                        sh "git clone -b ${params.BUILD_ENV} http://gitlab.top.mw/devops/config.git mw_config"
-//                        sh "mv mw_config/${env.APP}/nginx.conf ./"
-//                        sh "rm -rf mw_config"
-//                        sh "ls -lh"
-//                    }
-//                }
-//            }
 
             stage('编译') {
                 when {
@@ -80,8 +69,8 @@ def call(Map map) {
                 }
                 steps {
                     container('nodejs') {
-                        sh "yarn install"
-                        sh "yarn run build"
+                        sh "npm install"
+                        sh "npm run build"
                     }
                 }
             }
@@ -94,16 +83,6 @@ def call(Map map) {
                 }
             }
 
-//            stage('部署') {
-//                steps {
-//                    configFileProvider([configFile(fileId: "${params.BUILD_ENV}-k8s-config", variable: 'config')]) {
-//                        container('kubectl') {
-//                            sh "kubectl --kubeconfig ${config} -n devops set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
-//                        }
-//                    }
-//                }
-//            }
-
             stage('部署') {
                 environment {
                     AN_KUBE_CONFIG = credentials("${params.BUILD_ENV}-kubeconfig")
@@ -111,7 +90,7 @@ def call(Map map) {
                 steps {
                     container('kubectl') {
                         script {
-                            sh "kubectl --kubeconfig ${AN_KUBE_CONFIG} -n devops set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
+                            sh "kubectl --kubeconfig ${AN_KUBE_CONFIG} -n ${env.NS} set image deployment ${env.APP} ${env.APP}=${IMAGE_NAME}"
                         }
                     }
                 }

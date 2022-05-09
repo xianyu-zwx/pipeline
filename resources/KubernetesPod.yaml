@@ -31,27 +31,27 @@ spec:
       command:
         - cat
       tty: true
-#    - name: nodejs
-#      image: kubesphere/builder-nodejs:v3.1.0
-#      command:
-#        - cat
-#      tty: true
-#      volumeMounts:
-#        - name: data-yarn
-#          mountPath: /root/.yarn
-#        - name: data-npm
-#          mountPath: /root/.npm
+    - name: nodejs
+      image: swr.cn-north-4.myhuaweicloud.com/g84245587/kubesphere/builder-nodejs:v3.1.0
+      command:
+        - cat
+      tty: true
+      volumeMounts:
+        - name: data-yarn
+          mountPath: /root/.yarn
+        - name: data-npm
+          mountPath: /root/.npm
 
   volumes:
     - name: data
       hostPath:
         path: /root/.m2
-#    - name: data-yarn
-#      hostPath:
-#        path: /root/.yarn
-#    - name: data-npm
-#      hostPath:
-#        path: /root/.npm
+    - name: data-yarn
+      hostPath:
+        path: /root/.yarn
+    - name: data-npm
+      hostPath:
+        path: /root/.npm
     - name: jenkins-docker-cfg
       projected:
         sources:
