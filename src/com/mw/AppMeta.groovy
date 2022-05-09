@@ -124,7 +124,7 @@ class AppMeta {
             [
                 app: "mall-admin-web",
                 namespace: 'devops',
-                lang: 'boot',
+                lang: 'npm',
                 artifact: 'dist',
                 git: 'git@gitee.com:mmbluex/mall-admin-web.git'
             ],
