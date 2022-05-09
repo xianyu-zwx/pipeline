@@ -101,6 +101,27 @@ class AppMeta {
                 git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
             ],
             [
+                app: "mall-admin",
+                namespace: 'devops',
+                lang: 'boot',
+                artifact: 'mall-admin/target/mall-admin-1.0-SNAPSHOT.jar',
+                git: 'git@gitee.com:mmbluex/mall.git'
+            ],
+            [
+                app: "mall-search",
+                namespace: 'devops',
+                lang: 'boot',
+                artifact: 'mall-search/target/mall-search-1.0-SNAPSHOT.jar',
+                git: 'git@gitee.com:mmbluex/mall.git'
+            ],
+            [
+                app: "mall-portal",
+                namespace: 'devops',
+                lang: 'boot',
+                artifact: 'mall-portal/target/mall-portal-1.0-SNAPSHOT.jar',
+                git: 'git@gitee.com:mmbluex/mall.git'
+            ],
+            [
                 app: "redis-spring-boot-starter",
                 lang: 'jar',
                 git: 'https://github.com/mogu1986/redis-spring-boot-starter.git'
