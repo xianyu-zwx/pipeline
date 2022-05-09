@@ -24,6 +24,7 @@ def call(Map map) {
             APP = "${map.app}"
             LANG = "${map.lang}"
             ARTIFACT = "${map.artifact}"
+            NS = "${map.namespace}"
             IMAGE_NAME = "swr.cn-north-4.myhuaweicloud.com/g84245587/${JOB_NAME}:${BUILD_ID}"
         }
 
