@@ -126,7 +126,7 @@ class AppMeta {
                 namespace: 'devops',
                 lang: 'boot',
                 artifact: 'dist',
-                git: 'git@gitee.com:mmbluex/mall.git'
+                git: 'git@gitee.com:mmbluex/mall-admin-web.git'
             ],
             [
                 app: "redis-spring-boot-starter",
