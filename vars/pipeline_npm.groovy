@@ -69,7 +69,7 @@ def call(Map map) {
                 }
                 steps {
                     container('nodejs') {
-                        sh "npm install"
+                        sh "npm install --registry=https://registry.npm.taobao.org"
                         sh "npm run build"
                     }
                 }
