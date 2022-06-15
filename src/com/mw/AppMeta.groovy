@@ -105,8 +105,8 @@ class AppMeta {
                 namespace: 'devops',
                 lang: 'boot',
                 artifact: 'mall-admin/target/mall-admin-1.0-SNAPSHOT.jar',
-                git: 'https://github.com/macrozheng/mall.git'
-//                git: 'git@gitee.com:mmbluex/mall.git'
+//                git: 'https://github.com/macrozheng/mall.git'
+                git: 'git@gitee.com:mmbluex/mall.git'
             ],
             [
                 app: "mall-search",
