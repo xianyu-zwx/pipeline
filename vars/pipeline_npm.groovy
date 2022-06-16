@@ -78,7 +78,7 @@ def call(Map map) {
 
             stage('构建镜像') {
                 steps {
-                    configFileProvider([configFile(fileId: "Dockerfile", variable: 'DOCKER_FILE')]) {
+                    configFileProvider([configFile(fileId: "Dockerfile_npm", variable: 'DOCKER_FILE')]) {
                         sh "/kaniko/executor --context=${WORKSPACE} -f `pwd`/Dockerfile -c `pwd` --build-arg JAR_PATH=${ARTIFACT} --insecure --skip-tls-verify --cache=true --destination=${IMAGE_NAME}"
                     }
                 }
