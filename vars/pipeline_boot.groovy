@@ -81,7 +81,8 @@ def call(Map map) {
                 steps {
 //                    configFileProvider([configFile(fileId: "maven", variable: 'MAVEN_SETTINGS_ENV')]) {
                         container('maven') {
-                            sh "mvn -s ${MAVEN_SETTINGS_ENV} package -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
+                            sh "mvn package -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
+//                            sh "mvn -s ${MAVEN_SETTINGS_ENV} package -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
                         }
 //                    }
                 }
