@@ -51,7 +51,7 @@ def call(Map map) {
             stage('拉取代码') {
                 steps {
                     script {
-                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'ssh', url: map.git
+                        git branch: "${params.BUILD_BRANCH}", url: map.git
                     }
                 }
             }

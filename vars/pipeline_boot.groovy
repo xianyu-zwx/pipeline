@@ -52,21 +52,7 @@ def call(Map map) {
             stage('拉取代码') {
                 steps {
                     script {
-//                        sh "sleep 999999"
-                        checkout([$class                           : 'GitSCM', branches: [[name: "${params.BUILD_BRANCH}"]],
-                                  doGenerateSubmoduleConfigurations: false,
-                                  extensions                       : [],
-                                  submoduleCfg                     : [],
-                                  userRemoteConfigs                : [[credentialsId: 'ssh', url: map.git ]]])
-
-
-//                        def projectInfo = readMavenPom file: 'pom.xml'
-//
-//                        println("app_version: ${projectInfo.version}")
-//                        println("artifactId : ${projectInfo.artifactId}")
-//
-//                        env.ARTIFACT = "target/${projectInfo.artifactId}-${projectInfo.version}.jar"
-//                        log.debug("ARTIFACT= ${env.ARTIFACT}")
+                        git branch: "${params.BUILD_BRANCH}", url: map.git
                     }
                 }
             }
