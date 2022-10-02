@@ -18,7 +18,7 @@ spec:
         - name: data
           mountPath: /root/.m2
     - name: kaniko
-      image: registry.cn-shanghai.aliyuncs.com/mmblue/kaniko-project/executor:v1.6.0-debug
+      image: registry.cn-shanghai.aliyuncs.com/mmblue/kaniko-project-executor:v1.6.0-debug
       command:
         - sleep
       args:
