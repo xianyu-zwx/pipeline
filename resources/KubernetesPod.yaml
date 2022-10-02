@@ -27,7 +27,7 @@ spec:
         - name: jenkins-docker-cfg
           mountPath: /kaniko/.docker
     - name: kubectl
-      image: registry.cn-shanghai.aliyuncs.com/mmblue/kubectl:1.18.10
+      image: registry.cn-shanghai.aliyuncs.com/mmblue/kubectl:1.18
       command:
         - cat
       tty: true
