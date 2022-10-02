@@ -32,7 +32,7 @@ spec:
         - cat
       tty: true
     - name: nodejs
-      image: registry.cn-shanghai.aliyuncs.com/mmblue/kubesphere/builder-nodejs:v3.1.0
+      image: registry.cn-shanghai.aliyuncs.com/mmblue/kubesphere-builder-nodejs:v3.1.0
       command:
         - cat
       tty: true
