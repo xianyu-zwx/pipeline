@@ -10,7 +10,7 @@ spec:
   serviceAccount: jenkins
   containers:
     - name: maven
-      image: swr.cn-north-4.myhuaweicloud.com/g84245587/maven:3.8.3-jdk-8
+      image: registry.cn-shanghai.aliyuncs.com/mmblue/maven:3.8.3-jdk-8
       command:
         - cat
       tty: true
@@ -18,7 +18,7 @@ spec:
         - name: data
           mountPath: /root/.m2
     - name: kaniko
-      image: swr.cn-north-4.myhuaweicloud.com/g84245587/kaniko-project/executor:v1.6.0-debug
+      image: registry.cn-shanghai.aliyuncs.com/mmblue/kaniko-project/executor:v1.6.0-debug
       command:
         - sleep
       args:
@@ -27,12 +27,12 @@ spec:
         - name: jenkins-docker-cfg
           mountPath: /kaniko/.docker
     - name: kubectl
-      image: swr.cn-north-4.myhuaweicloud.com/g84245587/kubectl:1.19.0
+      image: registry.cn-shanghai.aliyuncs.com/mmblue/kubectl:1.19.0
       command:
         - cat
       tty: true
     - name: nodejs
-      image: swr.cn-north-4.myhuaweicloud.com/g84245587/kubesphere/builder-nodejs:v3.1.0
+      image: registry.cn-shanghai.aliyuncs.com/mmblue/kubesphere/builder-nodejs:v3.1.0
       command:
         - cat
       tty: true
