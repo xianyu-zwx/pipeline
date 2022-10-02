@@ -52,7 +52,7 @@ def call(Map map) {
             stage('拉取代码') {
                 steps {
                     script {
-                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'gitlab', url: map.git
+                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'slave', url: map.git
                     }
                 }
             }
