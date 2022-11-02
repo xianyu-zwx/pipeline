@@ -17,6 +17,20 @@ class AppMeta {
                 git: 'git@gitee.com:mmbluex/admin-server.git'
             ],
             [
+                app: "order",
+                lang: 'boot',
+                artifact: 'order-service/target/order-service.jar',
+                namespace: 'default',
+                git: 'git@gitee.com:mmbluex/order.git'
+            ],
+            [
+                app: "distribution",
+                lang: 'boot',
+                namespace: 'default',
+                artifact: 'distribution-service/target/distribution-service.jar',
+                git: 'git@gitee.com:mmbluex/distribution.git'
+            ],
+            [
                 app: "boot",
                 lang: 'boot',
                 artifact: 'target/boot.jar',
@@ -48,13 +62,6 @@ class AppMeta {
                 app: "redis-spring-boot-starter",
                 lang: 'jar',
                 git: 'https://github.com/mogu1986/redis-spring-boot-starter.git'
-            ],
-            [
-                app: "distribution",
-                lang: 'java',
-                namespace: 'default',
-                artifact: 'distribution-service/target/distribution-service.jar',
-                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
             ],
             [
                 app: "devops-core",
