@@ -7,7 +7,7 @@ class AppMeta {
             [
                 app: "framework-parent",
                 lang: "jar",
-                git: "https://github.com/mogu1986/framework-parent.git"
+                git: "git@gitee.com:mmbluex/framework-parent.git"
             ],
             [
                 app: "admin-server",
