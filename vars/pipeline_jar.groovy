@@ -7,7 +7,11 @@ def call(Map map) {
     pipeline {
 
         agent {
-            label 'swarm'
+            kubernetes {
+                defaultContainer 'kaniko'
+                yaml libraryResource("KubernetesPod.yaml")
+            }
+
         }
 
         options {
