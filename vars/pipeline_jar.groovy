@@ -36,15 +36,17 @@ def call(Map map) {
                 steps {
                     script {
                         log.debug("选择的分支: ${params.BUILD_BRANCH}")
-                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'gitlab', url: map.git
+                        git branch: "${params.BUILD_BRANCH}", credentialsId: 'slave', url: map.git
                     }
                 }
             }
 
-            stage('编译发布') {
+            stage('编译') {
                 steps {
-                    mvn { settings ->
-                        sh "mvn -s ${settings} clean deploy -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
+                    configFileProvider([configFile(fileId: "maven-global-settings", variable: 'MAVEN_SETTINGS_ENV')]) {
+                        container('maven') {
+                            sh "mvn -s ${MAVEN_SETTINGS_ENV} deploy -B -P${params.BUILD_ENV} -Dfile.encoding=UTF-8 -Dmaven.test.skip=true -U"
+                        }
                     }
                 }
             }
