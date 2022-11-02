@@ -17,6 +17,13 @@ class AppMeta {
                 git: 'git@gitee.com:mmbluex/admin-server.git'
             ],
             [
+                app: "gateway",
+                lang: 'boot',
+                artifact: 'target/gateway.jar',
+                namespace: 'default',
+                git: 'git@gitee.com:mmbluex/gateway.git'
+            ],
+            [
                 app: "order",
                 lang: 'boot',
                 artifact: 'order-service/target/order-service.jar',
