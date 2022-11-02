@@ -10,103 +10,18 @@ class AppMeta {
                 git: "https://github.com/mogu1986/framework-parent.git"
             ],
             [
+                app: "admin-server",
+                lang: 'boot',
+                artifact: 'target/admin-server.jar',
+                namespace: 'default',
+                git: 'git@gitee.com:mmbluex/admin-server.git'
+            ],
+            [
                 app: "boot",
                 lang: 'boot',
                 artifact: 'target/boot.jar',
                 namespace: 'devops',
                 git: 'git@gitee.com:mmbluex/boot.git'
-            ],
-            [
-                app: "xc-govern-center",
-                namespace: 'devops',
-                lang: 'boot',
-                artifact: 'xc-govern-center/target/xc-govern-center.jar',
-                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
-            ],
-            [
-                app: "xc-govern-gateway",
-                namespace: 'devops',
-                lang: 'boot',
-                artifact: 'xc-govern-gateway/target/xc-govern-gateway.jar',
-                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
-            ],
-            [
-                app: "xc-service-base-filesystem",
-                namespace: 'devops',
-                lang: 'boot',
-                artifact: 'xc-service-base-filesystem/target/xc-service-base-filesystem.jar',
-                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
-            ],
-            [
-                app: "xc-service-learning",
-                namespace: 'devops',
-                lang: 'boot',
-                artifact: 'xc-service-learning/target/xc-service-learning.jar',
-                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
-            ],
-            [
-                app: "xc-service-manage-cms",
-                namespace: 'devops',
-                lang: 'boot',
-                artifact: 'xc-service-manage-cms/target/xc-service-manage-cms.jar',
-                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
-            ],
-            [
-                app: "xc-service-manage-cms-client",
-                namespace: 'devops',
-                lang: 'boot',
-                artifact: 'xc-service-manage-cms-client/target/xc-service-manage-cms-client.jar',
-                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
-            ],
-            [
-                app: "xc-service-manage-course",
-                namespace: 'devops',
-                lang: 'boot',
-                artifact: 'xc-service-manage-course/target/xc-service-manage-course.jar',
-                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
-            ],
-            [
-                app: "xc-service-manage-media",
-                namespace: 'devops',
-                lang: 'boot',
-                artifact: 'xc-service-manage-media/target/xc-service-manage-media.jar',
-                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
-            ],
-            [
-                app: "xc-service-manage-media-processor",
-                namespace: 'devops',
-                lang: 'boot',
-                artifact: 'xc-service-manage-media-processor/target/xc-service-manage-media-processor.jar',
-                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
-            ],
-            [
-                app: "xc-service-manage-order",
-                namespace: 'devops',
-                lang: 'boot',
-                artifact: 'xc-service-manage-order/target/xc-service-manage-order.jar',
-                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
-            ],
-            [
-                app: "xc-service-ucenter",
-                namespace: 'devops',
-                lang: 'boot',
-                artifact: 'xc-service-ucenter/target/xc-service-ucenter.jar',
-                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
-            ],
-            [
-                app: "xc-service-ucenter-auth",
-                namespace: 'devops',
-                lang: 'boot',
-                artifact: 'xc-service-ucenter-auth/target/xc-service-ucenter-auth.jar',
-                git: 'git@gitee.com:mmbluex/xuecheng-parent.git'
-            ],
-            [
-                app: "mall-admin",
-                namespace: 'devops',
-                lang: 'boot',
-                artifact: 'mall-admin/target/mall-admin-1.0-SNAPSHOT.jar',
-//                git: 'https://github.com/macrozheng/mall.git'
-                git: 'git@gitee.com:mmbluex/mall.git'
             ],
             [
                 app: "mall-search",
